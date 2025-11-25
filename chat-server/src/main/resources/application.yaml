@@ -1,0 +1,33 @@
+server:
+  port: 8080
+
+spring:
+  profiles:
+    active: dev
+  application:
+    # 项目名
+    name: chat-server
+  # 数据库
+  datasource:
+    driver-class-name: ${datasource.driver-class-name}
+    url: jdbc:mysql://${datasource.host}:${datasource.port}/chat_db?useSSL=false&serverTimezone=UTC
+    username: ${datasource.username}
+    password: ${datasource.password}
+
+
+# mybatis配置
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  # MyBatis 指定实体类的包路径，自动为包下的所有类注册类型别名
+#  type-aliases-package: com.linser.entity
+  configuration:
+    # 开启驼峰命名
+    map-underscore-to-camel-case: true
+
+logging:
+  level:
+    com:
+      linser:
+        mapper: debug
+        service: info
+        controller: info
